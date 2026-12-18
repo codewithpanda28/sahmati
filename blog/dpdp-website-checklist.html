@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPDP website checklist: apni site ko India's data law ke liye taiyaar karo (2026)</title>
+<meta name="description" content="Ek practical DPDP compliance checklist website ke liye — notice, consent, consent records, grievance officer, retention, processors aur breach process. Hinglish me, examples ke saath.">
+<meta property="og:title" content="DPDP website checklist (2026) — Sahmati">
+<meta property="og:image" content="https://sahmati.in/../assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="14-point practical checklist: apni website ko DPDP Act 2023 + DPDP Rules 2025 ke liye taiyaar karo.">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F766E'/><text y='72' x='50' text-anchor='middle' font-size='62' font-family='Arial' font-weight='bold' fill='white'>S</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"DPDP website checklist (2026)","description":"Practical DPDP compliance checklist for Indian websites — notice, consent, consent records, grievance officer, retention and breach process.","inLanguage":"hi-IN","publisher":{"@type":"Organization","name":"Sahmati"},"datePublished":"2026-12-18","dateModified":"2026-12-18"}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark">स</span> Sahmati</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../studio.html">Studio</a>
+      <a href="../index.html#pricing">Pricing</a>
+      <a href="dpdp-website-checklist.html" class="active">Checklist</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-sm" style="padding-top:34px;padding-bottom:50px">
+  <span class="badge badge-accent">Checklist · 14 points · 6 min read</span>
+  <h1 style="font-size:clamp(28px,4vw,42px);margin-top:14px">DPDP website checklist: apni site ko India ke data law ke liye taiyaar karo</h1>
+  <p class="lead muted">Agar aapki website par ek bhi form hai — contact, enquiry, WhatsApp button, newsletter, payment, ya analytics — to aap personal data handle kar rahe ho. DPDP Act 2023 aur uske Rules 2025 ke hisaab se ye 14 cheezein honi chahiye. Ye legal advice nahi hai; ye ek practical implementation checklist hai.</p>
+
+  <div class="card card-flat" style="margin:24px 0">
+    <h2 style="font-size:19px;margin-top:0">30-second summary</h2>
+    <ul class="feature-list" style="margin-bottom:0">
+      <li>Section 5: notice me 4 cheezein — data ki itemised list, purpose, rights use karne ka tareeka, Board me complaint ka tareeka.</li>
+      <li>Rule 3 (Rules 2025): notice English + ek Indian language me, simple bhasha me, aur Board ki website ka link.</li>
+      <li>Consent: free, specific, informed, unconditional — aur utni hi aasani se withdraw ho sake jitni aasani se diya gaya.</li>
+      <li>Records: consent ka proof rakho — kaun, kab, kya choose kiya, kis version ke notice par.</li>
+      <li>Grievance officer: naam + contact notice me, aur requests ka jawab dene ka process.</li>
+    </ul>
+  </div>
+
+  <h2>A. Notice (kya likhna hai)</h2>
+  <ol style="padding-left:22px">
+    <li style="margin-bottom:10px"><strong>Personal data ki itemised list</strong> — "name, phone, email, address, payment details, IP/device data, cookies" — categories me, examples ke saath. "Any information we collect" jaisa vague sentence kaam nahi karega.</li>
+    <li style="margin-bottom:10px"><strong>Har purpose alag-alag</strong> — service dena, payment, analytics, marketing, legal records. Analytics aur marketing ko alag likho, kyunki inse consent judta hai.</li>
+    <li style="margin-bottom:10px"><strong>Rights ka tareeka</strong> — access, correction, erasure, nomination; kaunsa email, kaunsa subject line, kitne din me jawab.</li>
+    <li style="margin-bottom:10px"><strong>Shikayat ka raasta</strong> — pehle aapka grievance officer, phir Data Protection Board of India (jaisa MeitY notify kare).</li>
+    <li style="margin-bottom:10px"><strong>Bhasha</strong> — English + ek Indian language (Hindi sabse common). Matlab notice do baar likhna hoga — ya ek generator use karo.</li>
+    <li style="margin-bottom:10px"><strong>Public URL</strong> — notice ek stable link par live ho, aur form/banner se linked ho.</li>
+  </ol>
+
+  <h2>B. Consent (kaise lena hai)</h2>
+  <ol start="7" style="padding-left:22px">
+    <li style="margin-bottom:10px"><strong>Consent banner sirf non-essential cheezon ke liye</strong> — site chalane ke liye jo zaroori hai (login, cart, security) wo "necessary" hai. Analytics, ads, remarketing — inke liye haan chahiye.</li>
+    <li style="margin-bottom:10px"><strong>Reject button, Accept jitna hi aasan</strong> — chhota "reject" link, ya X = accept, ye dark pattern hai. Do barabar buttons rakho.</li>
+    <li style="margin-bottom:10px"><strong>Scripts consent ke baad hi load karo</strong> — GA4, Meta Pixel, Hotjar, chat widget — jab tak consent nahi, tab tak inka code nahi chalna chahiye. Warna consent ka matlab hi nahi.</li>
+    <li style="margin-bottom:10px"><strong>Withdraw karna aasan ho</strong> — footer me "Privacy settings" link, jisse user apni choice kabhi bhi badal sake. Consent record ka naya timestamp bane.</li>
+  </ol>
+
+  <h2>C. Records aur process (jo log bhool jaate hain)</h2>
+  <ol start="11" style="padding-left:22px">
+    <li style="margin-bottom:10px"><strong>Consent record</strong> — unique ID, timestamp, notice version, kaun se purpose par haan/na. Server-side log best hai; kam se kam exportable record rakho.</li>
+    <li style="margin-bottom:10px"><strong>Grievance officer appoint karo</strong> — naam aur email notice me. Requests ke liye ek register (date, request, action, closure date).</li>
+    <li style="margin-bottom:10px"><strong>Retention period likho</strong> — kitne time tak data rakhoge, aur kyun (jaise tax records 8 saal). Period khatam hone par delete karo.</li>
+    <li style="margin-bottom:10px"><strong>Breach runbook</strong> — 1 page: kaun detect karega, kis ko 24 ghante me batayega, kaun se logs chahiye, user aur Board ko kaise notify karenge. Ye aaj banao, breach ke din nahi.</li>
+  </ol>
+
+  <h2>D. Extra (agar aapke case me hai)</h2>
+  <ul style="padding-left:22px">
+    <li style="margin-bottom:8px"><strong>Processor list</strong> — payment gateway, email/SMS tool, analytics, cloud — notice me naam se likho.</li>
+    <li style="margin-bottom:8px"><strong>Cross-border transfer</strong> — data India ke bahar store ho raha hai to notice me batao, aur safeguard likho.</li>
+    <li style="margin-bottom:8px"><strong>Bachchon ka data</strong> — agar aapke users 18 se kam ho sakte hain, to behavioural tracking/targeted ads band rakho aur age check socho.</li>
+  </ul>
+
+  <h2>Common galtiyan</h2>
+  <div class="cols-2" style="margin-bottom:22px">
+    <div class="card card-flat"><strong>"We use cookies"</strong><p class="small muted" style="margin:6px 0 0">Ye notice nahi hai. Kya data, kis purpose, kaunse rights — sab likhna hai.</p></div>
+    <div class="card card-flat"><strong>Banner par "Accept" solid, "Reject" chhota</strong><p class="small muted" style="margin:6px 0 0">Consent "free" nahi maana jaayega. Dono buttons barabar.</p></div>
+    <div class="card card-flat"><strong>Pixel consent se pehle chal raha hai</strong><p class="small muted" style="margin:6px 0 0">Banner sirf dikhaawa hai. Scripts ko load hone se pehle rokna hoga.</p></div>
+    <div class="card card-flat"><strong>Notice update kiya, version nahi badla</strong><p class="small muted" style="margin:6px 0 0">Purani consent naye purposes ko cover nahi karti. Version badlo taaki banner dobara pooche.</p></div>
+  </div>
+
+  <div class="card" style="text-align:center">
+    <h2 style="margin-top:0;font-size:22px">Sab kuch 5 minute me karna hai?</h2>
+    <p class="muted" style="margin-bottom:16px">Sahmati Studio me detail bharo — consent banner, bilingual notice, consent log aur readiness report taiyaar mil jayenge. Free. Signup nahi.</p>
+    <a class="btn btn-primary" href="../studio.html">Studio kholo</a>
+    <button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <p class="tiny muted" style="margin-top:22px">Sources: Digital Personal Data Protection Act, 2023 (Sections 5, 6, 8, 13) aur DPDP Rules, 2025 — text <a href="https://www.meity.gov.in/" rel="noopener">meity.gov.in</a> par. Penalties aur timelines law ke official text se confirm karo. Ye article legal advice nahi hai.</p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><a class="brand" href="../index.html" style="font-size:15px"><span class="brand-mark" style="width:24px;height:24px;font-size:13px">स</span> Sahmati</a></div>
+    <div class="tiny"><a href="../studio.html">Studio</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:hello@sahmati.in">hello@sahmati.in</a></div>
+  </div>
+</footer>
+
+<script src="../assets/js/theme.js"></script>
+</body>
+</html>

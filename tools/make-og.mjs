@@ -1,0 +1,10 @@
+import { startServer, launch } from '../test/cdp.mjs';
+const { server, url } = await startServer();
+const b = await launch();
+const p = await b.newPage();
+await b.send('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false }, p.sessionId);
+await p.goto(url + '/tools/og.html');
+await b.sleep(300);
+await p.screenshot('/home/Akash/Desktop/Apps-Ebook/sahmati/assets/og.png');
+await b.close(); server.close();
+console.log('og.png written');

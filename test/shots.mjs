@@ -1,0 +1,34 @@
+import { startServer, launch } from './cdp.mjs';
+const OUT = '/home/Akash/Desktop/Apps-Ebook/.research';
+const { server, url } = await startServer();
+const b = await launch();
+const p = await b.newPage();
+await p.goto(url + '/index.html');
+await p.eval('localStorage.clear()');
+await p.goto(url + '/index.html');
+await b.sleep(500);
+await p.screenshot(OUT + '/shot-landing-banner.png');
+await p.eval("document.querySelector('[data-sm=\"necessary\"]').click()");
+await b.sleep(400);
+await p.screenshot(OUT + '/shot-landing.png');
+await p.eval("window.scrollTo(0, document.getElementById('demo').offsetTop - 70)");
+await b.sleep(400);
+await p.screenshot(OUT + '/shot-demo.png');
+await p.eval("window.scrollTo(0, document.getElementById('pricing').offsetTop - 70)");
+await b.sleep(400);
+await p.screenshot(OUT + '/shot-pricing.png');
+// studio
+console.log('-> studio'); await p.goto(url + '/studio.html'); console.log('studio loaded');
+await b.sleep(1000);
+console.log('-> shot studio'); await p.screenshot(OUT + '/shot-studio.png'); console.log('shot studio done');
+await p.eval("document.querySelector('[data-tab=\"report\"]').click()");
+await b.sleep(300);
+await p.eval("document.querySelector('[data-tab=\"report\"]').scrollIntoView()");
+await b.sleep(200);
+await p.screenshot(OUT + '/shot-report.png');
+// privacy
+await p.goto(url + '/privacy.html');
+await b.sleep(300);
+await p.screenshot(OUT + '/shot-privacy.png');
+console.log('errors', p.errors);
+await b.close(); server.close();

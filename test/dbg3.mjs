@@ -1,0 +1,15 @@
+import { startServer, launch } from './cdp.mjs';
+const { server, url } = await startServer();
+const b = await launch();
+const p = await b.newPage();
+console.log('goto studio');
+await p.goto(url + '/studio.html');
+console.log('loaded');
+await b.sleep(1000);
+console.log('shot');
+const r = await Promise.race([p.screenshot('/tmp/x.png').then(()=>'ok'), b.sleep(8000).then(()=>'timeout-shot')]);
+console.log('shot res', r);
+console.log('tab click', await Promise.race([p.eval("document.querySelector('[data-tab=\"report\"]').click(); 'clicked'"), b.sleep(8000).then(()=>'timeout-eval')]));
+await b.sleep(300);
+console.log('second shot', await Promise.race([p.screenshot('/tmp/y.png').then(()=>'ok'), b.sleep(8000).then(()=>'timeout-shot2')]));
+await b.close(); server.close();

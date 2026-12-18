@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview — mock business site</title>
+<style>
+  html, body { margin: 0; background: #ffffff; color: #0F172A; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif; }
+  .mock { padding: 22px 20px 90px; font-size: 13.5px; }
+  .mock-nav { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0; margin-bottom: 16px; }
+  .mock-logo { width: 24px; height: 24px; border-radius: 6px; background: #0F766E; }
+  .mock-nav b { font-size: 13.5px; }
+  .mock-nav span { margin-left: auto; color: #64748B; font-size: 12px; }
+  .mock h4 { font-size: 18px; margin: 0 0 6px; color: #0F172A; letter-spacing: -.02em; }
+  .mock p { color: #475569; margin: 0 0 10px; }
+  .mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+  .mock-box { border: 1px solid #E2E8F0; border-radius: 10px; padding: 11px; background: #F8FAFC; }
+  .mock-box b { display: block; font-size: 12.5px; color: #0F172A; }
+  .mock-box span { font-size: 11.5px; color: #64748B; }
+  .state { margin-top: 14px; font-size: 11.5px; color: #64748B; font-family: ui-monospace, Menlo, Consolas, monospace; word-break: break-word; }
+</style>
+</head>
+<body>
+<div class="mock">
+  <div class="mock-nav"><div class="mock-logo"></div><b id="m-name">Your business</b><span>Home &middot; Shop &middot; Contact</span></div>
+  <h4 id="m-title">Aapki website ka demo page</h4>
+  <p>Ye ek nakli business page hai. Neeche jo banner dikh raha hai, wo <b>asli Sahmati widget</b> hai — bilkul wahi jo aapki site par lagega.</p>
+  <div class="mock-grid">
+    <div class="mock-box"><b>Order karo</b><span>WhatsApp / UPI</span></div>
+    <div class="mock-box"><b>Free delivery</b><span>2 din me</span></div>
+    <div class="mock-box"><b>Support</b><span>10am - 7pm</span></div>
+    <div class="mock-box"><b>Returns</b><span>7 din easy</span></div>
+  </div>
+  <div class="state" id="m-state">consent: —</div>
+</div>
+
+<script>
+(function () {
+  var STORE = 'sahmati_preview_cfg';
+  var cfg = null;
+  try { cfg = JSON.parse(window.sessionStorage.getItem(STORE) || 'null'); } catch (e) {}
+
+  if (cfg && (cfg.site || (cfg.business && cfg.business.name))) {
+    document.getElementById('m-name').textContent = cfg.site || cfg.business.name;
+  }
+
+  document.addEventListener('sahmati:change', function (e) {
+    var c = e.detail && e.detail.choices ? e.detail.choices : {};
+    var parts = Object.keys(c).map(function (k) { return k + '=' + (c[k] ? 'yes' : 'no'); });
+    document.getElementById('m-state').textContent = 'consent: ' + (parts.length ? parts.join('  ') : '—') + (e.detail ? '' : ' (moved to necessary only by user setting)');
+  });
+
+  if (!cfg) {
+    document.getElementById('m-state').textContent = 'Studio me form bharo — preview yahan dikhega.';
+    return;
+  }
+
+  // Build the real widget script tag from the studio config.
+  var s = document.createElement('script');
+  s.src = '../widget/sahmati.js';
+  s.setAttribute('data-site', 'preview');
+  s.setAttribute('data-notice-url', cfg.noticeUrl || '#');
+  s.setAttribute('data-grievance-email', cfg.grievanceEmail || '');
+  s.setAttribute('data-lang', cfg.lang || 'en');
+  s.setAttribute('data-theme', cfg.theme || 'light');
+  s.setAttribute('data-position', cfg.position || 'bottom');
+  s.setAttribute('data-version', String(cfg.version || 1));
+  s.setAttribute('data-expiry-days', String(cfg.expiryDays || 180));
+  var p = [];
+  if (cfg.purposes) Object.keys(cfg.purposes).forEach(function (k) { if (cfg.purposes[k]) p.push(k); });
+  s.setAttribute('data-purposes', p.join(','));
+  document.body.appendChild(s);
+
+  // Replay current consent after reload so the state line is correct.
+  setTimeout(function () {
+    if (window.Sahmati) {
+      var c = window.Sahmati.getConsent();
+      if (c) {
+        var parts = Object.keys(c.choices).map(function (k) { return k + '=' + (c.choices[k] ? 'yes' : 'no'); });
+        document.getElementById('m-state').textContent = 'consent: ' + parts.join('  ');
+      }
+    }
+  }, 60);
+})();
+</script>
+</body>
+</html>

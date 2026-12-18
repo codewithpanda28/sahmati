@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consent Studio — Sahmati</title>
+<meta name="description" content="Apni website ke liye DPDP-ready privacy notice aur consent banner 5 minute me banao — browser me hi, koi signup nahi.">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F766E'/><text y='72' x='50' text-anchor='middle' font-size='62' font-family='Arial' font-weight='bold' fill='white'>S</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">स</span> Sahmati</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="studio.html" class="active">Studio</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="blog/dpdp-website-checklist.html" class="hide-sm">Checklist</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Light / dark">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div style="padding:22px 0 6px" class="no-print">
+    <h1 style="font-size:clamp(24px,3vw,32px);margin-bottom:4px">Consent Studio</h1>
+    <p class="muted small" style="max-width:680px">Apni site ki detail bharo → embed code, bilingual privacy notice, consent log aur readiness report taiyaar. <strong>Koi data server par nahi jaata</strong> — sab kuch aapke browser me rehta hai.</p>
+    <div style="display:flex;align-items:center;gap:10px;margin:14px 0 2px">
+      <div class="progress" style="flex:1"><i id="prog" style="width:0%"></i></div>
+      <span class="tiny muted nowrap"><span id="progTxt">0</span>% complete</span>
+    </div>
+  </div>
+
+  <div class="studio-grid">
+    <div>
+      <div class="panel" id="formPanel">
+
+        <details class="acc" open>
+          <summary><span class="step-num">1</span> Business &amp; contacts <span class="acc-hint" id="hint1"></span></summary>
+          <div class="acc-body">
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-bname">Business ka naam</label>
+                <input id="f-bname" type="text" data-bind="business.name" placeholder="Sharma Traders" autocomplete="organization">
+              </div>
+              <div class="field">
+                <label for="f-bweb">Website URL</label>
+                <input id="f-bweb" type="url" data-bind="business.website" placeholder="https://sharmatraders.in">
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-bemail">Public contact email</label>
+                <input id="f-bemail" type="email" data-bind="business.email" placeholder="hello@sharmatraders.in">
+              </div>
+              <div class="field">
+                <label for="f-btype">Business type</label>
+                <select id="f-btype" data-bind="business.entityType">
+                  <option>Proprietorship</option>
+                  <option>Partnership</option>
+                  <option>LLP</option>
+                  <option>Private Limited</option>
+                  <option>Individual / Freelancer</option>
+                  <option>Trust / Society</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-gname">Grievance officer ka naam</label>
+                <input id="f-gname" type="text" data-bind="grievance.name" placeholder="Ritu Sharma">
+                <div class="hint">DPDP notice me grievance officer ka naam + contact dena hota hai.</div>
+              </div>
+              <div class="field">
+                <label for="f-gemail">Grievance officer ka email <span style="color:var(--danger)">*</span></label>
+                <input id="f-gemail" type="email" data-bind="grievance.email" placeholder="privacy@sharmatraders.in">
+                <div class="err hide" data-err="grievance.email"></div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-dpoName">DPO (agar appoint kiya hai)</label>
+                <input id="f-dpoName" type="text" data-bind="grievance.dpoName" placeholder="Optional">
+              </div>
+              <div class="field">
+                <label for="f-dpoEmail">DPO email</label>
+                <input id="f-dpoEmail" type="email" data-bind="grievance.dpoEmail" placeholder="dpo@sharmatraders.in">
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><span class="step-num">2</span> Data &amp; purposes <span class="acc-hint" id="hint2"></span></summary>
+          <div class="acc-body">
+            <div class="field">
+              <span class="label">Aap kaun sa personal data collect karte ho?</span>
+              <div class="chips" id="catChips"></div>
+              <div class="err hide" data-err="data.categories"></div>
+            </div>
+            <div class="field">
+              <label for="f-dother">Koi aur data (optional)</label>
+              <input id="f-dother" type="text" data-bind="data.other" placeholder="jaise: GST number, vehicle number">
+            </div>
+
+            <span class="label" style="margin-top:18px">Kis kaam ke liye? (purposes)</span>
+            <div id="purposeRows"></div>
+            <div class="callout" style="margin-top:10px">
+              <strong>Analytics aur Marketing</strong> yahi do purposes hain jinhe DPDP ke under <em>consent</em> chahiye.
+              Inhe on rakha to widget unke liye alag switch dikhayega, aur aapki analytics/marketing scripts tab tak load nahi hongi jab tak user haan na kahe.
+            </div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary><span class="step-num">3</span> Processors, retention &amp; extras <span class="acc-hint" id="hint3"></span></summary>
+          <div class="acc-body">
+            <span class="label">Third-party processors (jo aapka data handle karte hain)</span>
+            <div id="procRows"></div>
+            <button class="btn btn-sm" type="button" id="addProc" style="margin:2px 0 16px">+ Processor add karo</button>
+
+            <div class="field">
+              <label for="f-ret">Data kitne time tak rakhte ho? (retention)</label>
+              <input id="f-ret" type="text" data-bind="retention.period" placeholder="24 months after your last interaction">
+            </div>
+            <div class="field">
+              <label for="f-retb">Retention ka reason (optional)</label>
+              <input id="f-retb" type="text" data-bind="retention.basis" placeholder="Tax records are kept 8 years as required by law.">
+            </div>
+
+            <div class="switch-row">
+              <div class="switch-text"><b>Data India ke bahar jaata hai?</b><span>Foreign processor / cloud region use karte ho to on karo</span></div>
+              <label class="toggle"><input type="checkbox" data-bind="crossBorder.transfers" aria-label="Cross border transfers"><i></i></label>
+            </div>
+            <div id="cbFields" class="hide" style="padding:10px 0">
+              <div class="grid-2">
+                <div class="field"><label for="f-cbc">Kaun se countries</label><input id="f-cbc" type="text" data-bind="crossBorder.countries" placeholder="Singapore, USA"></div>
+                <div class="field"><label for="f-cbs">Safeguards</label><input id="f-cbs" type="text" data-bind="crossBorder.safeguards" placeholder="Standard contractual clauses + encryption"></div>
+              </div>
+            </div>
+
+            <div class="switch-row">
+              <div class="switch-text"><b>Bachchon ka data collect hota hai?</b><span>18 se kam umar ke users (school, games, kids products)</span></div>
+              <label class="toggle"><input type="checkbox" data-bind="children.dataOfChildren" aria-label="Children data"><i></i></label>
+            </div>
+            <div id="childFields" class="hide" style="padding:10px 0">
+              <div class="switch-row">
+                <div class="switch-text"><b>Behavioural tracking / targeted ads?</b><span>DPDP Rules ke under bachchon ke liye ye restricted hai — on rakhna risky hai</span></div>
+                <label class="toggle"><input type="checkbox" data-bind="children.tracking" aria-label="Children tracking"><i></i></label>
+              </div>
+              <div class="switch-row">
+                <div class="switch-text"><b>Age check lagate ho?</b><span>Parental consent ya age verification</span></div>
+                <label class="toggle"><input type="checkbox" data-bind="children.ageCheck" aria-label="Age check"><i></i></label>
+              </div>
+            </div>
+
+            <span class="label" style="margin-top:14px">Widget settings</span>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-noticeUrl">Privacy notice ka URL</label>
+                <input id="f-noticeUrl" type="text" data-bind="options.noticeUrl" placeholder="/privacy">
+              </div>
+              <div class="field">
+                <label for="f-lang">Widget ki bhasha</label>
+                <select id="f-lang" data-bind="options.lang">
+                  <option value="en">English</option>
+                  <option value="hi">हिन्दी</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-theme">Banner theme</label>
+                <select id="f-theme" data-bind="options.theme">
+                  <option value="light">Light (recommended)</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-pos">Position</label>
+                <select id="f-pos" data-bind="options.position">
+                  <option value="bottom">Bottom bar</option>
+                  <option value="center">Center dialog</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="f-logUrl">Consent log endpoint (optional)</label>
+                <input id="f-logUrl" type="url" data-bind="options.logUrl" placeholder="https://api.aapki-site.in/consent">
+                <div class="hint">Default: koi network call nahi. Endpoint doge tabhi consent record POST hoga.</div>
+              </div>
+              <div class="field">
+                <label for="f-expiry">Dobara consent kab poocho (din)</label>
+                <input id="f-expiry" type="number" min="1" max="730" data-bind="options.expiryDays">
+              </div>
+            </div>
+
+            <span class="label" style="margin-top:8px">Self-check (sach sach tick karo — score isi par banta hai)</span>
+            <div class="switch-row">
+              <div class="switch-text"><b>Notice site par publish ho gaya</b><span>Generated notice/page aapke domain par live hai</span></div>
+              <label class="toggle"><input type="checkbox" data-bind="attest.noticePublished" aria-label="Notice published"><i></i></label>
+            </div>
+            <div class="switch-row">
+              <div class="switch-text"><b>Consent widget site par laga hai</b><span>Embed code </body> se pehle paste ho gaya + test kiya</span></div>
+              <label class="toggle"><input type="checkbox" data-bind="attest.widgetInstalled" aria-label="Widget installed"><i></i></label>
+            </div>
+            <div class="switch-row">
+              <div class="switch-text"><b>Consent records save ho rahe hain</b><span>logUrl endpoint ya local export</span></div>
+              <label class="toggle"><input type="checkbox" data-bind="attest.consentLog" aria-label="Consent log kept"><i></i></label>
+            </div>
+            <div class="switch-row">
+              <div class="switch-text"><b>Breach ka process tay hai</b><span>Kaun batayega, kisko, kitni jaldi — ek page ka runbook</span></div>
+              <label class="toggle"><input type="checkbox" data-bind="attest.breachProcess" aria-label="Breach process"><i></i></label>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc" open>
+          <summary><span class="step-num">4</span> Aapka kit <span class="acc-hint">embed · notice · log · report</span></summary>
+          <div class="acc-body" style="padding:0">
+            <div class="tabs" role="tablist">
+              <button class="tab" role="tab" aria-selected="true" data-tab="embed" id="tab-embed">Embed code</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="notice" id="tab-notice">Privacy notice</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="log">Consent log</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="report">Readiness report</button>
+              <button class="tab" role="tab" aria-selected="false" data-tab="config">Config</button>
+            </div>
+
+            <div class="tab-panel" data-panel="embed">
+              <pre class="code" id="snippetOut"></pre>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+                <button class="btn btn-sm btn-primary" type="button" id="copySnippet">Copy embed code</button>
+                <a class="btn btn-sm" href="widget/sahmati.js" download>Download sahmati.js</a>
+                <a class="btn btn-sm" href="worker/log-worker.js" download>Download log worker</a>
+              </div>
+              <ol class="small muted" style="padding-left:18px;margin:8px 0 0">
+                <li><code>sahmati.js</code> ko apni site par upload karo (jaise <code>/sahmati/sahmati.js</code>).</li>
+                <li>Upar wala snippet <code>&lt;/body&gt;</code> se pehle paste karo, <code>src</code> ko apne path se badal do.</li>
+                <li>Analytics/marketing script tags ko <code>type="text/sahmati" data-purpose="analytics"</code> banao — consent ke baad khud load honge.</li>
+                <li>Privacy notice page publish karo (next tab se download) aur widget ka <code>noticeUrl</code> usi par set karo.</li>
+              </ol>
+            </div>
+
+            <div class="tab-panel hide" data-panel="notice">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+                <button class="btn btn-sm btn-primary" type="button" id="downloadNotice">Download notice.html</button>
+                <button class="btn btn-sm" type="button" id="openNotice">Open in new tab</button>
+                <button class="btn btn-sm" type="button" id="copyNotice">Copy HTML</button>
+              </div>
+              <iframe id="noticeFrame" title="Privacy notice preview" style="width:100%;height:420px;border:1px solid var(--border);border-radius:10px;background:#fff"></iframe>
+            </div>
+
+            <div class="tab-panel hide" data-panel="log">
+              <p class="small muted">Is browser me is site ke liye jo consent records save hue hain (preview ke bhi). Real visitors ke records aapke <code>logUrl</code> endpoint par jaate hain.</p>
+              <div style="overflow:auto"><table class="tbl" id="logTable"></table></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+                <button class="btn btn-sm btn-primary" type="button" id="downloadCsv">Download CSV</button>
+                <button class="btn btn-sm" type="button" id="clearLog">Clear local records</button>
+              </div>
+              <details style="margin-top:14px">
+                <summary class="small" style="cursor:pointer;font-weight:600">Server-side log kaise lagayein (free, Cloudflare Workers)</summary>
+                <ol class="small muted" style="padding-left:18px">
+                  <li>Download <code>log-worker.js</code>, apne Cloudflare account me deploy karo (ya <code>wrangler deploy</code>).</li>
+                  <li>KV namespace banao, naam <code>CONSENT</code>, binding ke roop me add karo.</li>
+                  <li>Secret set karo: <code>wrangler secret put ADMIN_KEY</code>.</li>
+                  <li>Endpoint URL ko upar <em>Consent log endpoint</em> me daalo — records automatically POST honge.</li>
+                  <li>Export: <code>GET &lt;worker-url&gt;/export?key=ADMIN_KEY</code> → CSV.</li>
+                </ol>
+              </details>
+            </div>
+
+            <div class="tab-panel hide" data-panel="report">
+              <div class="score-row">
+                <div class="score-num" id="scoreNum">0</div>
+                <div>
+                  <div style="font-weight:650" id="scoreLabel">Readiness</div>
+                  <div class="tiny muted">Self-assessment score — legal certification nahi hai.</div>
+                </div>
+                <button class="btn btn-sm no-print" type="button" id="printReport" style="margin-left:auto">Print / Save PDF</button>
+              </div>
+              <div class="progress" style="margin-bottom:14px"><i id="scoreBar" style="width:0%"></i></div>
+              <div id="checkList"></div>
+              <div class="callout callout-warn small" style="margin-top:14px">
+                Ye report ek <strong>self-check</strong> hai, legal opinion nahi. DPDP Act 2023 + DPDP Rules 2025 ke obligations business ke nature par depend karte hain — publish se pehle ek lawyer se 15-minute review karwa lo.
+              </div>
+            </div>
+
+            <div class="tab-panel hide" data-panel="config">
+              <p class="small muted">Config ko save karke rakho ya doosre browser me import karo.</p>
+              <textarea id="cfgJson" style="min-height:220px;font-family:var(--mono);font-size:12.5px" spellcheck="false"></textarea>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+                <button class="btn btn-sm btn-primary" type="button" id="importCfg">Import JSON</button>
+                <button class="btn btn-sm" type="button" id="downloadCfg">Download config.json</button>
+                <button class="btn btn-sm" type="button" id="resetCfg">Reset to demo data</button>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="panel no-print" style="position:sticky;top:76px">
+      <div class="panel-head">
+        <h3>Live preview</h3>
+        <span class="badge badge-accent">asli widget</span>
+        <button class="btn btn-sm" type="button" id="resetPreview" style="margin-left:auto">Reset banner</button>
+      </div>
+      <div class="panel-body" style="padding:12px">
+        <iframe id="prev" class="preview-frame" title="Consent banner preview" src="about:blank"></iframe>
+        <p class="tiny muted" style="margin:10px 0 0">Banner par click karke dekho — choice isi browser me save hoti hai aur "Consent log" tab me dikhti hai. "Reset banner" se dobara dikhega.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/studio.js"></script>
+</body>
+</html>

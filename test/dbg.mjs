@@ -1,0 +1,17 @@
+import { startServer, launch } from './cdp.mjs';
+const { server, url } = await startServer();
+const b = await launch();
+const p = await b.newPage();
+await p.goto(url + '/studio.html');
+await b.sleep(1200);
+await p.eval(`document.getElementById('prev').contentDocument.querySelector('[data-sm="necessary"]').click()`);
+await b.sleep(300);
+console.log('keys', await p.eval("JSON.stringify(Object.keys(localStorage))"));
+await p.click('[data-tab="log"]');
+await b.sleep(300);
+console.log('selected', await p.eval("document.querySelector('.tab[aria-selected=\"true\"]').getAttribute('data-tab')"));
+console.log('panel class', await p.eval("document.querySelector('[data-panel=\"log\"]').className"));
+console.log('table html', (await p.eval("document.querySelector('[data-panel=\"log\"] table').innerHTML")).slice(0, 400));
+console.log('table rows', await p.eval("document.querySelectorAll('#logTable tr').length"));
+console.log('errs', p.errors);
+await b.close(); server.close();
