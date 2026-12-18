@@ -1,0 +1,25 @@
+import { startServer, launch } from './cdp.mjs';
+const { server, url } = await startServer();
+const b = await launch();
+const p = await b.newPage();
+const T = async (name, fn, ms = 8000) => {
+  const t = Date.now();
+  const r = await Promise.race([fn().then(v => ({ ok: v })), b.sleep(ms).then(() => ({ to: true }))]);
+  console.log(name, JSON.stringify(r).slice(0, 120), (Date.now() - t) + 'ms');
+  return r;
+};
+await p.goto(url + '/studio.html');
+await b.sleep(900);
+await T('snippet', () => p.eval("document.getElementById('snippetOut').textContent.length"));
+await T('inFrame', () => p.eval(`(() => { const d = document.getElementById('prev').contentDocument; return { on: !!d.querySelector('.sm-root.sm-on'), title: d.querySelector('.sm-title') ? d.querySelector('.sm-title').textContent : null }; })()`));
+await T('more', () => p.eval("document.getElementById('prev').contentDocument.querySelector('.sm-more').click(); 'clicked'"));
+await T('swcount', () => p.eval("document.getElementById('prev').contentDocument.querySelectorAll('.sm-sw').length"));
+await T('swclick', () => p.eval("document.getElementById('prev').contentDocument.querySelectorAll('.sm-sw')[0].click(); 'sw'"));
+await T('save', () => p.eval("document.getElementById('prev').contentDocument.querySelector('[data-sm=\"save\"]').click(); 'saved'"));
+await b.sleep(300);
+await T('rec', () => p.eval("localStorage.getItem('sahmati:preview')"));
+await T('tablog', () => p.eval("document.querySelector('[data-tab=\"log\"]').click(); 'y'"));
+await b.sleep(200);
+await T('rows', () => p.eval("document.querySelectorAll('#logTable tbody tr').length"));
+console.log('done', p.errors);
+await b.close(); server.close();

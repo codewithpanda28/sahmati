@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahmati Site Scan — lead magnet bookmarklet</title>
+<meta name="description" content="Ek bookmarklet jo kisi bhi prospect ki website ka privacy notice, consent banner, trackers aur forms check karke report bana deta hai. Free, no server.">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F766E'/><text y='72' x='50' text-anchor='middle' font-size='62' font-family='Arial' font-weight='bold' fill='white'>S</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">स</span> Sahmati</a>
+    <nav class="nav" aria-label="Main">
+      <a href="studio.html">Studio</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="scan.html" class="active">Site scan</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-sm" style="padding-top:34px;padding-bottom:50px">
+  <span class="badge badge-accent">Sales tool · zero server</span>
+  <h1 style="font-size:clamp(28px,4vw,40px);margin-top:14px">Sahmati Site Scan</h1>
+  <p class="lead muted">Kisi bhi website ka 10-second check: privacy notice, consent banner, trackers aur forms. Ek bookmarklet — koi install nahi, koi server nahi, data kahin nahi jaata.</p>
+
+  <div class="card card-flat" style="margin:22px 0">
+    <h2 style="font-size:18px;margin-top:0">1. Bookmarklet ko bookmarks bar me daalo</h2>
+    <p class="small muted">Neeche wale button ko pakad ke browser ke bookmarks bar par drop karo. (Chrome me address bar me paste karne se ye kaam nahi karta — bookmark hi banana padta hai.)</p>
+    <p><a class="btn btn-primary" id="bmLink" href="#">⚡ Sahmati Scan</a> <button class="btn btn-sm" type="button" id="copyBm">Copy code</button> <span class="tiny muted" id="bmStatus"></span></p>
+    <details style="margin-top:10px">
+      <summary class="small" style="cursor:pointer;font-weight:600">Bookmarklet ka code (manual bookmark ke liye)</summary>
+      <textarea id="bmCode" readonly style="width:100%;min-height:120px;font-family:var(--mono);font-size:11px;margin-top:8px" aria-label="Bookmarklet code"></textarea>
+    </details>
+  </div>
+
+  <div class="card card-flat" style="margin:22px 0">
+    <h2 style="font-size:18px;margin-top:0">2. Prospect ki site par chalao</h2>
+    <ol class="small" style="padding-left:20px">
+      <li>Prospect ki website kholo.</li>
+      <li>Bookmarks bar me <b>⚡ Sahmati Scan</b> par click karo.</li>
+      <li>Ek naya tab khulega jisme report hogi — <b>Copy summary</b> dabao aur WhatsApp/email par bhej do.</li>
+    </ol>
+    <div class="callout" style="margin-top:12px"><b>Imaandari:</b> ye sirf homepage ka HTML/text dekhta hai. Privacy page ka pura text, network requests aur actual consent behaviour alag se check karo. Report me ye baat likhi hoti hai — promise mat karo ki ye "full audit" hai.</div>
+  </div>
+
+  <div class="card card-flat">
+    <h2 style="font-size:18px;margin-top:0">Ye kya check karta hai</h2>
+    <ul class="feature-list" style="margin-bottom:0">
+      <li>Common trackers — GA4/gtag, GTM, Meta Pixel, Hotjar, Clarity, LinkedIn, TikTok, Google Ads</li>
+      <li>Privacy policy / privacy notice ka link</li>
+      <li>Koi consent tool / banner ka signal (CookieYes, Cookiebot, OneTrust, Termly, Sahmati…)</li>
+      <li>Homepage text me DPDP notice items — grievance officer, Board, rights, data categories</li>
+      <li>Forms jo email / phone / fields lete hain, aur WhatsApp links</li>
+    </ul>
+    <p class="tiny muted" style="margin:14px 0 0">Sab kuch aapke browser me chalta hai. Bookmarklet koi request kahin nahi bhejta.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><a class="brand" href="index.html" style="font-size:15px"><span class="brand-mark" style="width:24px;height:24px;font-size:13px">स</span> Sahmati</a></div>
+    <div class="tiny"><a href="studio.html">Studio</a> · <a href="index.html#pricing">Pricing</a> · <a href="mailto:hello@sahmati.in">hello@sahmati.in</a></div>
+  </div>
+</footer>
+
+<script src="assets/js/theme.js"></script>
+<script>
+(function () {
+  var link = document.getElementById('bmLink');
+  var codeBox = document.getElementById('bmCode');
+  var status = document.getElementById('bmStatus');
+  fetch('assets/js/scan-bookmarklet.js').then(function (r) { return r.text(); }).then(function (src) {
+    var code = 'javascript:' + encodeURIComponent(src.replace(/\n\s*/g, ' '));
+    link.href = code;
+    codeBox.value = code;
+    status.textContent = 'taiyaar (' + Math.round(code.length / 1024) + ' KB)';
+  }).catch(function () {
+    status.textContent = 'fetch nahi hua — file:// par chal raha hai? http se kholo ya code copy karo.';
+  });
+  document.getElementById('copyBm').addEventListener('click', function () {
+    codeBox.select();
+    try { document.execCommand('copy'); status.textContent = 'code copy ho gaya'; } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

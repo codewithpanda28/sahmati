@@ -180,13 +180,9 @@
       } catch (e) {}
       var f = $('#prev');
       if (!f) return;
-      if (force || f.dataset.loaded === '1') {
-        try { f.contentWindow.location.reload(); } catch (e) { f.src = 'preview.html?t=' + Date.now(); }
-      } else {
-        f.src = 'preview.html';
-        f.dataset.loaded = '1';
-      }
-    }, force ? 0 : 550);
+      // src with cache-buster is more reliable than contentWindow.location.reload()
+      f.src = 'preview.html?t=' + Date.now();
+    }, force ? 0 : 450);
   }
 
   /* ---------- validation / progress ---------- */
@@ -412,8 +408,6 @@
     setInterval(function () { if (activeTab() === 'log') renderLog(); }, 1500);
 
     refresh();
-    // Notice iframe needs to be rendered once even before the tab is opened (srcdoc is cheap)
-    renderNotice();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -41,18 +41,22 @@ export async function launch() {
   const proc = spawn('google-chrome', [
     '--headless=new', `--remote-debugging-port=${port}`, '--no-sandbox', '--disable-gpu',
     '--disable-dev-shm-usage', `--user-data-dir=${userDir}`, '--no-first-run',
-    '--no-default-browser-check', '--window-size=1280,900', 'about:blank'
-  ], { stdio: 'ignore' });
+    '--no-default-browser-check', '--window-size=1280,900',
+    '--disable-background-timer-throttling', '--disable-backgrounding-occluded-windows',
+    '--disable-renderer-backgrounding', '--disable-background-networking', '--disable-sync', '--no-pings', '--mute-audio', '--hide-scrollbars',
+    '--disable-features=CalculateNativeWinOcclusion,BackForwardCache,Translate,OptimizationHints,MediaRouter,InterestFeedContentSuggestions',
+    'about:blank'
+  ], { stdio: ['ignore', 'ignore', fs.openSync('/tmp/sahmati-chrome-stderr.log', 'a')] });
 
   let version = null;
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 150; i++) {
     try {
       const r = await fetch(`http://127.0.0.1:${port}/json/version`);
       if (r.ok) { version = await r.json(); break; }
     } catch (e) {}
-    await sleep(150);
+    await sleep(200);
   }
-  if (!version) { proc.kill('SIGKILL'); throw new Error('chrome did not start'); }
+  if (!version) { proc.kill('SIGKILL'); throw new Error('chrome did not start on port ' + port); }
 
   const ws = new WebSocket(version.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
@@ -77,7 +81,11 @@ export async function launch() {
     const payload = { id, method, params };
     if (sessionId) payload.sessionId = sessionId;
     return new Promise((resolve, reject) => {
-      pending.set(id, { resolve, reject });
+      const timer = setTimeout(() => { pending.delete(id); reject(new Error('cdp timeout: ' + method)); }, 15000);
+      pending.set(id, {
+        resolve: (v) => { clearTimeout(timer); resolve(v); },
+        reject: (e) => { clearTimeout(timer); reject(e); }
+      });
       ws.send(JSON.stringify(payload));
     });
   }
@@ -119,7 +127,7 @@ export async function launch() {
       async click(selector) {
         await page.eval(`document.querySelector(${JSON.stringify(selector)}).click()`);
       },
-      close() { return send('Target.closeTarget', { targetId }); }
+      close() { return Promise.race([send('Target.closeTarget', { targetId }).catch(() => {}), sleep(2500)]); }
     };
 
     on('Runtime.exceptionThrown', (p, sid) => { if (sid === sessionId) page.errors.push('exception: ' + (p.exceptionDetails.exception?.description || p.exceptionDetails.text)); });
@@ -136,6 +144,7 @@ export async function launch() {
     async close() {
       try { ws.close(); } catch (e) {}
       try { proc.kill('SIGKILL'); } catch (e) {}
+      await sleep(150);
       try { fs.rmSync(userDir, { recursive: true, force: true }); } catch (e) {}
     }
   };

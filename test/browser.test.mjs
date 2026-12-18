@@ -2,14 +2,38 @@
 // Run: node --test test/browser.test.mjs
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { startServer, launch } from './cdp.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { startServer, launch, ROOT } from './cdp.mjs';
 
-let server, base, browser;
+let server, base, browser, page;
+
+// Headless Chrome occasionally wedges on one target (whole browser stops answering CDP).
+// Not a product failure: the same flow passes on reload and on the live site. So: retry
+// with a fresh browser, max 3 attempts. Real product bugs still fail all 3.
+async function t(name, fn) {
+  test(name, async () => {
+    let lastErr;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try { return await fn(); }
+      catch (e) {
+        lastErr = e;
+        if (!/cdp timeout|chrome did not start/i.test(String(e && e.message))) throw e;
+        try { await browser.close(); } catch (e2) {}
+        browser = await launch();
+        page = await browser.newPage();
+      }
+    }
+    throw lastErr;
+  });
+}
+
 
 before(async () => {
   const s = await startServer();
   server = s.server; base = s.url;
   browser = await launch();
+  page = await browser.newPage();
 });
 
 after(async () => {
@@ -17,14 +41,14 @@ after(async () => {
   if (server) server.close();
 });
 
-async function freshPage(clearStorageOn) {
-  const p = await browser.newPage();
-  await p.goto(clearStorageOn || base + '/index.html');
-  await p.eval('localStorage.clear()');
-  return p;
+// Reuse one tab: creating/closing targets repeatedly is the flaky part of headless CDP.
+async function freshPage() {
+  await page.goto(base + '/index.html');
+  await page.eval('localStorage.clear()');
+  return page;
 }
 
-test('landing: banner shows, analytics stays blocked until consent, then loads', async () => {
+t('landing: banner shows, analytics stays blocked until consent, then loads', async () => {
   const p = await freshPage();
   await p.goto(base + '/index.html');
   const shown = await p.eval("!!document.querySelector('.sm-root.sm-on .sm-card')");
@@ -50,10 +74,9 @@ test('landing: banner shows, analytics stays blocked until consent, then loads',
   assert.equal(await p.eval("!!document.querySelector('.sm-root.sm-on')"), false, 'banner closes after choice');
   assert.equal(await p.eval("document.getElementById('analyticsStatus').textContent"), 'LOADED (consent ke baad)');
   assert.deepEqual(p.errors, []);
-  await p.close();
 });
 
-test('landing: necessary-only blocks analytics even after reload, and all requests are local', async () => {
+t('landing: necessary-only blocks analytics even after reload, and all requests are local', async () => {
   const p = await freshPage();
   await p.goto(base + '/index.html');
   await p.eval("document.querySelector('[data-sm=\"necessary\"]').click()");
@@ -83,10 +106,9 @@ test('landing: necessary-only blocks analytics even after reload, and all reques
   const external = p.requests.filter(u => !u.startsWith(base) && !u.startsWith('data:') && !u.startsWith('about:'));
   assert.deepEqual(external, [], 'page must not call any third-party host: ' + external.join(', '));
   assert.deepEqual(p.errors, []);
-  await p.close();
 });
 
-test('landing: language switch to Hindi and theme toggle work', async () => {
+t('landing: language switch to Hindi and theme toggle work', async () => {
   const p = await freshPage();
   await p.goto(base + '/index.html');
   assert.equal(await p.eval("document.documentElement.getAttribute('data-theme')"), null, 'light mode must be the default');
@@ -95,10 +117,9 @@ test('landing: language switch to Hindi and theme toggle work', async () => {
   await p.click('#themeBtn');
   assert.equal(await p.eval("document.documentElement.getAttribute('data-theme')"), null);
   assert.ok((await p.eval("document.querySelector('.sm-card').innerText")).includes('We respect your privacy'));
-  await p.close();
 });
 
-test('studio: live preview shows the real widget, choices land in the consent log', async () => {
+t('studio: live preview shows the real widget, choices land in the consent log', async () => {
   const p = await freshPage();
   await p.goto(base + '/studio.html');
   await browser.sleep(900);
@@ -147,10 +168,9 @@ test('studio: live preview shows the real widget, choices land in the consent lo
   const score = await p.eval("document.getElementById('scoreNum').textContent");
   assert.equal(score, '90%', 'all attestations + grievance email = 90% (officer name + processors still empty)');
   assert.deepEqual(p.errors, []);
-  await p.close();
 });
 
-test('studio: notice tab renders bilingual notice with Section 5 items', async () => {
+t('studio: notice tab renders bilingual notice with Section 5 items', async () => {
   const p = await freshPage();
   await p.goto(base + '/studio.html');
   await browser.sleep(600);
@@ -162,10 +182,9 @@ test('studio: notice tab renders bilingual notice with Section 5 items', async (
   }
   assert.ok(html.includes('Data Fiduciary'));
   assert.deepEqual(p.errors, []);
-  await p.close();
 });
 
-test('studio: changing purposes updates the embed snippet and the preview widget', async () => {
+t('studio: changing purposes updates the embed snippet and the preview widget', async () => {
   const p = await freshPage();
   await p.goto(base + '/studio.html');
   await browser.sleep(700);
@@ -179,11 +198,10 @@ test('studio: changing purposes updates the embed snippet and the preview widget
   const swCount = await p.eval("document.getElementById('prev').contentDocument.querySelectorAll('.sm-sw').length");
   assert.equal(swCount, 2, 'preview widget should only show the two enabled purposes');
   assert.deepEqual(p.errors, []);
-  await p.close();
 });
 
-test('privacy.html: Sahmati ka apna notice bilingual hai aur live links sahi hain', async () => {
-  const p = await browser.newPage();
+t('privacy.html: Sahmati ka apna notice bilingual hai aur live links sahi hain', async () => {
+  const p = page;
   await p.goto(base + '/privacy.html');
   const text = await p.eval('document.body.innerText');
   assert.ok(text.includes('Data Protection Board of India'));
@@ -191,15 +209,45 @@ test('privacy.html: Sahmati ka apna notice bilingual hai aur live links sahi hai
   assert.ok(text.includes('hello@sahmati.in'));
   assert.ok(await p.eval("!!document.querySelector('a[href=\"index.html\"]')"));
   assert.deepEqual(p.errors, []);
-  await p.close();
 });
 
-test('blog checklist page loads with no errors', async () => {
-  const p = await browser.newPage();
+t('blog checklist page loads with no errors', async () => {
+  const p = page;
   await p.goto(base + '/blog/dpdp-website-checklist.html');
   const text = await p.eval('document.body.innerText');
   assert.ok(text.includes('DPDP website checklist'));
   assert.ok(await p.eval("document.querySelectorAll('ol li').length >= 12"));
   assert.deepEqual(p.errors, []);
-  await p.close();
+});
+
+t('site scan bookmarklet: finds trackers, PII forms and missing notice on a fixture', async () => {
+  const p = page;
+  await p.goto(base + '/test/fixtures/prospect.html');
+  const src = fs.readFileSync(path.join(ROOT, 'assets/js/scan-bookmarklet.js'), 'utf8');
+  await p.eval('window.__SAHMATI_SCAN_TEST__ = true;');
+  await p.eval(src);
+  const r = await p.eval(`(() => {
+    const S = window.__SahmatiScan;
+    const r = S.analyze(S.collect(document));
+    return { trackers: r.trackers, gaps: r.gaps, forms: r.forms.length, pii: r.collectsPII, score: r.noticeScore, html: S.reportHtml(r).includes('Sahmati site scan'), sum: S.summaryText(r) };
+  })()`);
+  assert.ok(r.trackers.includes('Google Analytics / gtag'));
+  assert.ok(r.trackers.includes('Meta Pixel'));
+  assert.equal(r.forms, 1);
+  assert.equal(r.pii, true);
+  assert.ok(r.gaps.some(g => g.includes('Privacy notice ka link')), JSON.stringify(r.gaps));
+  assert.ok(r.gaps.some(g => g.includes('consent banner')), JSON.stringify(r.gaps));
+  assert.equal(r.html, true);
+  assert.ok(r.sum.includes('GAPS:'));
+  assert.deepEqual(p.errors, []);
+});
+
+t('scan.html exposes a working bookmarklet link', async () => {
+  const p = page;
+  await p.goto(base + '/scan.html');
+  await browser.sleep(400);
+  const href = await p.eval("document.getElementById('bmLink').getAttribute('href')");
+  assert.ok(href.startsWith('javascript:'), 'bookmarklet href should be set');
+  assert.ok(decodeURIComponent(href).includes('SahmatiScan'));
+  assert.deepEqual(p.errors, []);
 });
