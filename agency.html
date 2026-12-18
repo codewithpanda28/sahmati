@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency Console — Sahmati</title>
+<meta name="description" content="Agencies ke liye: ek screen par apne 10+ clients ki DPDP readiness, notice, embed snippet aur white-label monthly report.">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F766E'/><text y='72' x='50' text-anchor='middle' font-size='62' font-family='Arial' font-weight='bold' fill='white'>S</text></svg>">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">स</span> Sahmati</a>
+    <nav class="nav" aria-label="Main">
+      <a href="studio.html">Studio</a>
+      <a href="agency.html" class="active">Agency</a>
+      <a href="scan.html">Site scan</a>
+      <a href="index.html#pricing">Pricing</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div style="padding:22px 0 6px">
+    <h1 style="font-size:clamp(24px,3vw,32px);margin-bottom:4px">Agency Console</h1>
+    <p class="muted small" style="max-width:760px">Apne clients ki DPDP kit ek jagah: readiness score, embed snippet, bilingual notice aur <strong>aapke branding wali monthly report</strong>. Sab kuch is browser me — koi login nahi. Server log ke liye har client ka <code>logUrl</code> alag rakho.</p>
+  </div>
+
+  <div class="studio-grid" style="padding-top:14px">
+    <div>
+      <div class="panel">
+        <div class="panel-body">
+          <div class="field">
+            <label for="agName">Aapki agency ka naam (report ke header me aayega)</label>
+            <input id="agName" type="text" placeholder="ThinkAIQ LLP" autocomplete="organization">
+          </div>
+          <div class="grid-2">
+            <div class="field"><label for="agEmail">Agency email</label><input id="agEmail" type="email" placeholder="hello@agency.in"></div>
+            <div class="field"><label for="agPhone">Agency phone</label><input id="agPhone" type="text" placeholder="+91 …"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px">
+        <div class="panel-head">
+          <h3>Clients</h3>
+          <span class="badge" id="clientCount">0</span>
+          <button class="btn btn-sm btn-primary" type="button" id="addClient" style="margin-left:auto">+ Client add karo</button>
+        </div>
+        <div class="panel-body" style="padding:8px 12px 12px">
+          <div id="clientList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="position:sticky;top:76px">
+      <div class="panel-head">
+        <h3 id="detailTitle">Koi client select karo</h3>
+        <span class="badge badge-accent" id="detailScore" style="margin-left:auto"></span>
+      </div>
+      <div class="panel-body" id="detailBody">
+        <p class="small muted" style="margin:0">Left se client chuno, ya "+ Client add karo" dabao. Har client ke liye aapko milega: readiness gaps, embed snippet, notice download aur white-label report.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/agency.js"></script>
+</body>
+</html>

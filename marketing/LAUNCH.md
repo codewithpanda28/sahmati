@@ -110,8 +110,9 @@ Payment: UPI + GST invoice today. Add a Razorpay payment link as soon as KYC cle
 - Add a paid self-serve checkout (Razorpay Payment Page / Cashfree) and move the pricing CTAs
   from `mailto:` to the payment link.
 - Add testimonials only after real customers exist (with permission), never before.
-- Build the **agency dashboard** (v2): list of client sites, consent counts, monthly PDF report
-  per client — that's what agencies will pay ₹39,999/yr for.
+- The **agency console is already built**: `agency.html` — client list with scores, kit per client,
+  white-label monthly PDF report. What's still missing for the paid agency pack is a server-side
+  consent count per client (Worker per client or one Worker with a `site` field).
 - Price test: raise Pro to ₹3,999 for new customers; measure conversion for 2 weeks.
 
 ---

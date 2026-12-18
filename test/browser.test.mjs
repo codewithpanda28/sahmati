@@ -251,3 +251,37 @@ t('scan.html exposes a working bookmarklet link', async () => {
   assert.ok(decodeURIComponent(href).includes('SahmatiScan'));
   assert.deepEqual(p.errors, []);
 });
+
+t('agency console: lists clients with scores and shows the kit for the selected one', async () => {
+  const p = await freshPage();
+  const cfgA = { id: 'a1', business: { name: 'Alpha Dental', website: 'https://alpha.in', email: 'hi@alpha.in' }, grievance: { name: 'Dr A', email: 'privacy@alpha.in' },
+    data: { categories: ['name', 'phone', 'email'], other: '' }, purposes: { service: true, payments: true, analytics: true, marketing: true, functional: true, legal: true },
+    processors: [], retention: { period: '24 months', basis: '' }, crossBorder: { transfers: false }, children: { dataOfChildren: false },
+    options: { lang: 'en', theme: 'light', position: 'bottom', noticeUrl: '/privacy', widgetVersion: 1, expiryDays: 180, logUrl: '' },
+    attest: { widgetInstalled: true, consentLog: true, breachProcess: true, noticePublished: true } };
+  const cfgB = { id: 'b1', business: { name: 'Beta Coaching', website: 'https://beta.in', email: 'hi@beta.in' }, grievance: { name: '', email: '' },
+    data: { categories: ['name'], other: '' }, purposes: { service: true }, processors: [], retention: { period: '' },
+    crossBorder: {}, children: {}, options: { noticeUrl: '', widgetVersion: 1 }, attest: {} };
+  await p.eval(`localStorage.setItem('sahmati_agency_v1', JSON.stringify({ agency: { name: 'ThinkAIQ LLP', email: 'hello@thinkaiq.in', phone: '+91 90000 00000' }, clients: ${JSON.stringify([cfgA, cfgB])}, activeId: 'a1' }))`);
+  await p.eval("location.href = '/agency.html'");
+  await browser.sleep(900);
+  const listed = await p.eval("Array.from(document.querySelectorAll('[data-client]')).map(b => b.innerText.replace(/\\s+/g, ' ').trim())");
+  assert.equal(listed.length, 2);
+  assert.ok(listed[0].includes('Alpha Dental') && listed[0].includes('%'), JSON.stringify(listed));
+  assert.ok(listed[1].includes('Beta Coaching'));
+  const detail = await p.eval("document.getElementById('detailBody').innerText");
+  assert.ok(detail.includes('privacy@alpha.in'));
+  assert.ok(detail.includes('Embed snippet'));
+  const snippet = await p.eval("document.getElementById('agSnippet').textContent");
+  assert.ok(snippet.includes('data-site="Alpha Dental"'));
+  // switch client -> detail updates, score is lower for the empty one
+  await p.eval("document.querySelector('[data-client=\"b1\"]').click()");
+  await browser.sleep(150);
+  assert.equal(await p.eval("document.getElementById('detailTitle').textContent"), 'Beta Coaching');
+  const lowScore = await p.eval("document.getElementById('detailScore').textContent");
+  assert.ok(parseInt(lowScore, 10) < 40, 'empty client should score low, got ' + lowScore);
+  // agency header fields persist
+  await p.eval("const el=document.getElementById('agName'); el.value='ThinkAIQ LLP'; el.dispatchEvent(new Event('input'))");
+  assert.equal(await p.eval("JSON.parse(localStorage.getItem('sahmati_agency_v1')).agency.name"), 'ThinkAIQ LLP');
+  assert.deepEqual(p.errors, []);
+});
