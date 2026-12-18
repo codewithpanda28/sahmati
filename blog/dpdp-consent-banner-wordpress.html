@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPDP consent banner WordPress, Shopify aur Wix me kaise lagayein (5 minute, free)</title>
+<meta name="description" content="Step-by-step: apni WordPress, Shopify ya Wix site par DPDP consent banner + bilingual privacy notice kaise lagayein — analytics scripts ko consent ke baad hi chalane ke saath. Free tool.">
+<meta property="og:title" content="DPDP consent banner WordPress / Shopify / Wix me kaise lagayein — Sahmati">
+<meta property="og:description" content="5-minute setup: consent banner, gated analytics scripts, bilingual privacy notice.">
+<meta property="og:image" content="https://sahmati.in/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F766E'/><text y='72' x='50' text-anchor='middle' font-size='62' font-family='Arial' font-weight='bold' fill='white'>S</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"DPDP consent banner WordPress, Shopify aur Wix me kaise lagayein","description":"Apni website par consent banner, gated analytics scripts aur bilingual privacy notice lagane ka 5-minute tareeka.","totalTime":"PT5M","tool":{"@type":"HowToTool","name":"Sahmati"},"inLanguage":"hi-IN","datePublished":"2026-12-18"}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../index.html"><span class="brand-mark">स</span> Sahmati</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../studio.html">Studio</a>
+      <a href="../index.html#pricing">Pricing</a>
+      <a href="dpdp-website-checklist.html">Checklist</a>
+      <a href="dpdp-consent-banner-wordpress.html" class="active">WordPress</a>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-sm" style="padding-top:34px;padding-bottom:50px">
+  <span class="badge badge-accent">How-to · 5 minute · free</span>
+  <h1 style="font-size:clamp(26px,4vw,40px);margin-top:14px">DPDP consent banner WordPress, Shopify aur Wix me kaise lagayein</h1>
+  <p class="lead muted">Aapko koi plugin nahi chahiye, koi account nahi chahiye, aur analytics ki script consent se pehle nahi chalegi. Kul 3 cheezein lagani hain: <b>widget script</b>, <b>privacy notice page</b>, aur <b>apni analytics script ka <code>type</code> badalna</b>.</p>
+
+  <h2>Step 1 — Privacy notice page banao</h2>
+  <ol style="padding-left:22px">
+    <li><a href="../studio.html">Studio</a> kholo. Business ka naam, website, grievance officer ka email bharo.</li>
+    <li>Data categories aur purposes tick karo (analytics, marketing, payments…).</li>
+    <li><b>Privacy notice</b> tab → <b>Download notice.html</b>. Isme English + हिन्दी dono hain, DPDP Act 2023 ke Section 5 ke chaaron items ke saath.</li>
+    <li>File ka naam <code>privacy.html</code> rakho aur apni site par upload karo:
+      <ul style="margin-top:6px">
+        <li><b>WordPress:</b> Media → Add New → upload → copy URL (ya cPanel se <code>/privacy-notice.html</code> root me daal do).</li>
+        <li><b>Shopify:</b> Online Store → Pages → Add page → code view me notice HTML paste karo → publish → URL copy karo (<code>/pages/privacy</code>).</li>
+        <li><b>Wix:</b> ek naya page banao → "Embed HTML" element → poora HTML paste karo → publish.</li>
+      </ul>
+    </li>
+  </ol>
+
+  <h2>Step 2 — Widget script paste karo</h2>
+  <ol style="padding-left:22px">
+    <li>Studio ke <b>Embed code</b> tab se snippet copy karo. Usme <code>src</code> ko apne path se badlo (neeche wala example <code>sahmati.js</code> apni site par upload karne ke baad hai).</li>
+    <li>Har platform par paste karne ki jagah:
+      <ul style="margin-top:6px">
+        <li><b>WordPress:</b> Appearance → Theme File Editor → <code>footer.php</code> me <code>&lt;/body&gt;</code> se pehle. (Ya plugin: <i>WPCode</i> → Code Snippets → Add Snippet → "HTML Snippet" → Location: Footer.)</li>
+        <li><b>Shopify:</b> Online Store → Themes → Edit code → <code>theme.liquid</code> → <code>&lt;/body&gt;</code> se pehle paste.</li>
+        <li><b>Wix:</b> Settings → Custom code → Add custom code → body-end → sab pages.</li>
+        <li><b>Custom HTML site:</b> seedha <code>&lt;/body&gt;</code> se pehle.</li>
+      </ul>
+    </li>
+  </ol>
+  <pre class="code">&lt;script src="/sahmati/sahmati.js"
+        data-site="Aapka Business"
+        data-notice-url="/privacy"
+        data-grievance-email="privacy@aapka-business.in"
+        data-purposes="analytics,marketing"
+        data-lang="en"
+        data-theme="light"
+        data-position="bottom"
+        data-version="1"&gt;&lt;/script&gt;</pre>
+
+  <h2>Step 3 — Analytics aur Pixel ko consent ke peeche lagao</h2>
+  <p>Ye sabse important step hai. Agar GA4 ya Meta Pixel pehle se chal raha hai, to banner dikhane se koi fayda nahi — script tab tak load nahi honi chahiye jab tak user haan na kahe. Do tareeke:</p>
+
+  <div class="card card-flat" style="margin-bottom:14px">
+    <h3 style="font-size:16px;margin-bottom:6px">Tareeka A — script ka type badal do (sabse simple)</h3>
+    <p class="small muted" style="margin-bottom:8px">Jo script tag GA4/Pixel load karta hai, usme <code>type="text/sahmati"</code> aur <code>data-purpose</code> daal do:</p>
+    <pre class="code" style="margin:0">&lt;!-- pehle --&gt;
+&lt;script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"&gt;&lt;/script&gt;
+
+&lt;!-- ab --&gt;
+&lt;script type="text/sahmati" data-purpose="analytics"
+        src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"&gt;&lt;/script&gt;</pre>
+  </div>
+  <div class="card card-flat" style="margin-bottom:14px">
+    <h3 style="font-size:16px;margin-bottom:6px">Tareeka B — Site Kit / GTM / plugin use kar rahe ho?</h3>
+    <p class="small muted" style="margin-bottom:0">WordPress me Site Kit ya "Insert Headers and Footers" plugin se GA lagta hai — wo head me inject karta hai jise ye tool nahi pakad sakta. Tab: (1) plugin se GA ka tag hatado, (2) GA4 ka snippet Tareeka A jaise <code>type="text/sahmati" data-purpose="analytics"</code> ke saath footer me daalo. GTM use kar rahe ho to GTM ka container script gate karo, aur tags GTM ke andar hi rahenge (consent milne par container load hoga, phir tags chalenge).</p>
+  </div>
+
+  <h2>Step 4 — Check karo ki kaam kar raha hai</h2>
+  <ol style="padding-left:22px">
+    <li>Site kholo (incognito window me). Banner dikhna chahiye — <b>Accept all</b> aur <b>Necessary only</b> dono barabar.</li>
+    <li><b>Necessary only</b> dabao. GA4 → Realtime me koi pageview nahi dikhna chahiye. Meta Pixel Helper bhi kuch nahi dikhayega.</li>
+    <li>Reload karo — banner wapas nahi aana chahiye.</li>
+    <li>Footer me "Privacy settings" link lagao jo widget ka settings kholta hai:
+      <code>&lt;button onclick="Sahmati.openSettings()"&gt;Privacy settings&lt;/button&gt;</code>
+      — dabao, phir <b>Accept all</b>, reload → ab Realtime me pageview dikhna chahiye.</li>
+    <li>Doosri baar "Necessary only" chuno → GA4 dobara band.</li>
+  </ol>
+
+  <h2>Common galtiyan</h2>
+  <div class="cols-2" style="margin-bottom:22px">
+    <div class="card card-flat"><strong>Banner hai par GA pehle se chal raha hai</strong><p class="small muted" style="margin:6px 0 0">Step 3 skip ho gaya. Sabse common galti — ise pehle theek karo.</p></div>
+    <div class="card card-flat"><strong>Cache plugin purana HTML de raha hai</strong><p class="small muted" style="margin:6px 0 0">WP Rocket / LiteSpeed cache clear karo, ya page cache exclude karo.</p></div>
+    <div class="card card-flat"><strong>do baar widget load ho gaya</strong><p class="small muted" style="margin:6px 0 0">Chat widget ya page builder header/footer me bhi snippet daal deta hai. Ek hi jagah rakho.</p></div>
+    <div class="card card-flat"><strong>Notice page "draft" me hai</strong><p class="small muted" style="margin:6px 0 0">Link publish hone ke baad hi kaam karega — incognito me khol ke check karo.</p></div>
+  </div>
+
+  <h2>Aur aage</h2>
+  <ul style="padding-left:22px">
+    <li><b>Consent log server par:</b> <a href="../index.html#pricing">Pro (₹2,999/saal)</a> me hosted endpoint milta hai — har choice ka record, CSV export ke saath.</li>
+    <li><b>Kitne sites hain?</b> <a href="../agency.html">Agency Console</a> se 10+ clients ek jagah manage karo, white-label report ke saath.</li>
+    <li><b>Poori checklist:</b> <a href="dpdp-website-checklist.html">14-point DPDP website checklist →</a></li>
+  </ul>
+
+  <div class="card" style="text-align:center;margin-top:26px">
+    <h2 style="margin-top:0;font-size:22px">5 minute me laga do</h2>
+    <p class="muted" style="margin-bottom:16px">Studio free hai. Signup nahi. Aapka data browser me hi rehta hai.</p>
+    <a class="btn btn-primary" href="../studio.html">Studio kholo</a>
+    <button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <p class="tiny muted" style="margin-top:22px">Platform ke menus time ke saath badalte hain — naam thoda alag ho sakta hai, jagah wahi hai (<code>&lt;/body&gt;</code> se pehle). Ye article legal advice nahi hai.</p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div><a class="brand" href="../index.html" style="font-size:15px"><span class="brand-mark" style="width:24px;height:24px;font-size:13px">स</span> Sahmati</a></div>
+    <div class="tiny"><a href="../studio.html">Studio</a> · <a href="dpdp-website-checklist.html">Checklist</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:hello@sahmati.in">hello@sahmati.in</a></div>
+  </div>
+</footer>
+
+<script src="../assets/js/theme.js"></script>
+</body>
+</html>
