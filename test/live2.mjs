@@ -1,0 +1,13 @@
+import { launch } from './cdp.mjs';
+const BASE = 'https://codewithpanda28.github.io/sahmati';
+const b = await launch();
+const p = await b.newPage();
+await p.goto(BASE + '/studio.html');
+await b.sleep(1500);
+console.log('iframe src:', await p.eval("document.getElementById('prev').src"));
+console.log('preview fetch:', await p.eval("fetch('preview.html').then(r=>r.status)"));
+console.log('iframe url:', await p.eval("document.getElementById('prev').contentWindow.location.href"));
+await b.sleep(500);
+console.log('has card:', await p.eval("!!document.getElementById('prev').contentDocument.querySelector('.sm-card')"));
+console.log('errors:', p.errors);
+await b.close();
