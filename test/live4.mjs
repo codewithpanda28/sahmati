@@ -1,0 +1,14 @@
+import { launch } from './cdp.mjs';
+const b = await launch();
+const p = await b.newPage();
+p.errors.forEach(()=>{});
+await b.on('Runtime.exceptionThrown', (e) => console.log('EXC', JSON.stringify(e).slice(0,300)));
+await p.goto('https://codewithpanda28.github.io/sahmati/preview.html');
+await p.eval(`sessionStorage.setItem('sahmati_preview_cfg', JSON.stringify({site:'Test', noticeUrl:'#', grievanceEmail:'a@b.in', lang:'en', theme:'light', position:'bottom', version:1, expiryDays:180, purposes:{analytics:true,marketing:true,functional:true}}))`);
+await p.goto('https://codewithpanda28.github.io/sahmati/preview.html');
+await b.sleep(900);
+console.log('m-name:', await p.eval("document.getElementById('m-name').textContent"));
+console.log('card:', await p.eval("document.querySelector('.sm-card') ? document.querySelector('.sm-card').innerText.slice(0,60) : 'NONE'"));
+console.log('scripts:', await p.eval("[...document.scripts].map(s=>s.src||'inline').join(' | ')"));
+console.log('errors:', p.errors);
+await b.close();
